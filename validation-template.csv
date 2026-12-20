@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (24 valid records),"Lint PASS (0 errors); Test PASS (0 failures)","Lint exit=0; Test exit=0; 24 records",PASS,"validation-log.txt [T01_LINT],[T01_TEST]"
+T02,Missing or empty input,"Empty file -> lint exit 2; blank status -> test exit 2 (flagged, not replaced)","T02a empty->lint exit=2; T02b blank status->test exit=2",PASS,"validation-log.txt [T02a_LINT],[T02b_TEST]"
+T03,Constraint violation (duration=-5, stage=unknown_stage),"Test gate fails (exit 2); both violations reported","test exit=2; unknown_stage + negative_duration reported",PASS,"validation-log.txt [T03_TEST]"
