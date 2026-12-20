@@ -1,0 +1,43 @@
+=== SYNTHETIC DATA - Task 02 CI Validation Log ===
+
+[T01] Normal input (mock-input.json, 24 valid records)
+T01_LINT: PASS 0 lint errors, 24 records
+T01_TEST: PASS 24 records, 0 failures
+T01 lint_exit=0 test_exit=0 pass=True
+
+[T02a] Empty input file
+T02a_LINT: FAIL 1 lint error(s)
+T02a_LINT: empty_or_nonlist_input
+T02a lint_exit=2 expected=2 (empty rejected)
+
+[T02b] Record with blank status (must be flagged, not replaced)
+T02b_TEST: FAIL 2 test failure(s)
+T02b_TEST: record_0_unknown_status
+T02b_TEST: record_0_missing_status
+T02b test_exit=2 expected=2 (flag raised). pass=True
+
+[T03] duration_seconds=-5 and stage=unknown_stage (must fail gate, not correct)
+T03_TEST: FAIL 2 test failure(s)
+T03_TEST: record_0_unknown_stage
+T03_TEST: record_0_negative_duration
+T03 test_exit=2 expected=2 (violation fails gate). pass=True
+Python detected: True
+Repo root: C:\Users\EXWAR\Music\n\syxney\task1\swynex-task02-repo
+mock-input.json written (24 records, BOM-free)
+.github/workflows/ci.yml written
+
+--- Running T01 (normal) ---
+T01_LINT: PASS 0 lint errors, 24 records
+T01_TEST: PASS 24 records, 0 failures
+
+--- Running T02 (empty + missing) ---
+T02a_LINT: FAIL 1 lint error(s)
+T02a_LINT: empty_or_nonlist_input
+T02b_TEST: FAIL 2 test failure(s)
+T02b_TEST: record_0_unknown_status
+T02b_TEST: record_0_missing_status
+
+--- Running T03 (constraint violation) ---
+T03_TEST: FAIL 2 test failure(s)
+T03_TEST: record_0_unknown_stage
+T03_TEST: record_0_negative_duration
